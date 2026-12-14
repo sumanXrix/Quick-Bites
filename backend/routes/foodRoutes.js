@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const { getFoods, getFoodById, createFood, updateFood, deleteFood } = require('../controllers/foodController');
+const { protect, adminOnly } = require('../middleware/authMiddleware');
+router.get('/', getFoods);
+router.get('/admin/all', protect, adminOnly, (req, res, next) => { req.isAdmin = true; getFoods(req, res, next); });
+router.get('/:id', getFoodById);
+router.post('/', protect, adminOnly, createFood);
+router.put('/:id', protect, adminOnly, updateFood);
+router.delete('/:id', protect, adminOnly, deleteFood);
+module.exports = router;
